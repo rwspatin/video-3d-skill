@@ -117,6 +117,18 @@ reproduces the actual pattern used).
 nonlinear) dynamic algorithm a second time — use the measured values from pass 1, don't just run
 `loudnorm` once and hope the one-pass dynamic version lands on target.
 
+## One clock, shot list, fixes [proposed, generalized from this project]
+
+- One clock (a frame index) drives animation, HUD/overlays, camera and sound; nothing keys off
+  wall time.
+- A shot list per idea, with beats written in frames, not seconds, so every offset is an integer
+  and re-timing one beat is a local change.
+- Re-render only the shots or frame ranges that changed (the chunked renderer in
+  `templates/render_chunks.sh` already works in frame ranges).
+- `ffprobe` the final file (duration, frame count, codec, loudness pass) before calling it done; see
+  "Verification" below.
+- Fix notes follow `metrics-and-honesty.md`, "Direction, decision log, review order".
+
 ## Timeline math (so offsets are checkable, not just copied)
 
 ```

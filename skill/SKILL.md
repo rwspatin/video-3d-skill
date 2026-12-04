@@ -27,6 +27,8 @@ video model (see `references/ai-video.md`, §0 and §6).
 | Cinematic shot that must match a spec | **Blender (Cycles)** | physically based light, exact geometry; costs hours of render | `references/blender-headless.md` |
 | Atmospheric plates (sky, fire, smoke), plausible motion, fast first draft | **AI video** (only with approved cost) | strongest on continuous, texture-rich, non-exact motion | `references/ai-video.md` §2–4 |
 | Organic/human pose that must be anatomically right | **Blender, with a posed body under the cloth** | a draped-cloth proxy read as "a sheet" in our project | `blender-headless.md` (prostrate figure) |
+| Realistic anatomical explainer (organ, joint) | pick by realism vs control: AI image+video+code analysis (most real), 3D model+code physics (control, interactive), or hybrid for sites | medical-atlas look comes from separate parts, projected textures, SSS; motion and HUD from code on one clock | `references/anatomical-realism.md` |
+| 2.5D characters, real place (OSM/SRTM), interactive Blender via MCP, sound on frames | per recipe | — | `references/scene-building.md` |
 | Fast social post, deadline | reuse an existing Three.js scene; else AI image-to-video off a still | marginal cost after a build is near zero | `ai-video.md` §4 |
 | No budget | **Three.js + Blender** (local, free) | every hosted AI video API bills per second/credit; local open weights (Wan) need a strong GPU | `ai-video.md` §1, §4 |
 
@@ -63,7 +65,8 @@ Any hybrid step that calls a paid service needs the cost gate below.
   subjects (mask test); hook/end-card variants rebuilt text-only; two-pass `loudnorm` to -14 LUFS. `references/assembly.md`
   and `templates/assemble_overlay_example.sh`.
 - Verify by looking: Read first/middle/last frame of every shot, 100% crops, consecutive frames for flicker, frames at every cut.
-- Log with `references/metrics-and-honesty.md`: wall-clock times, iterations, seconds/frame by shot, rejected attempts, an honest
+- One frame clock for picture, HUD, camera and sound; beats in frames; partial re-renders (`assembly.md`).
+- Log with `references/metrics-and-honesty.md` (four layers: declared / evidence / inferred / proposed): wall-clock times, iterations, seconds/frame by shot, rejected attempts, an honest
   "what looks wrong" list. Numbers shown anywhere are sourced to a file; use "not logged" instead of guessing; comparisons are
   not controlled experiments unless they are.
 
