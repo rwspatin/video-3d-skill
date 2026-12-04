@@ -83,7 +83,7 @@ atmosphere, texture, and "plausible generic motion" shots where exactness doesn'
 **Addendum 2026-12-04, first/last frame (a):**
 - Open first-to-last-frame models can run on a rented cloud GPU instead of a hosted per-second API.
   One anatomy video's author declared exactly that, citing roughly US$1.50 for the run (a single
-  creator's figure, not a price list; still goes through the cost gate in §6). Which model was used
+  creator's figure, not a price list; renting the GPU still goes through the cost gate in §6). Which model was used
   is our inference, not declared: `anatomical-realism.md` §1.
 - Make the end frame as an **edit of the start frame** (same image, changed pose/state) rather than a
   second independent generation: the subject's identity and anatomy then match at both anchors, and
@@ -166,8 +166,9 @@ on 'veo|imagen|image|video' alone MISSES them: always filter on 'omni' too). Whe
 usable without billing is untested.
 
 **Hard rule for this skill: never call a paid generation endpoint (Veo/Omni, Kling, Runway,
-Luma, Hailuo, Seedance, or any other billed-per-second/credit API) without the user's
-explicit, specific approval of the expected cost first.** This is a process rule for the
+Luma, Hailuo, Seedance, or any other billed-per-second/credit API), and never rent cloud
+GPU/compute billed by time to run an open model, without the user's explicit, specific approval of
+the expected cost first.** This is a process rule for the
 skill, not a researched fact.
 
 ## References
