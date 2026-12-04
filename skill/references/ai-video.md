@@ -83,8 +83,8 @@ atmosphere, texture, and "plausible generic motion" shots where exactness doesn'
 **Addendum 2026-12-04, first/last frame (a):**
 - Open first-to-last-frame models can run on a rented cloud GPU instead of a hosted per-second API.
   One anatomy video's author declared exactly that, citing roughly US$1.50 for the run (a single
-  creator's figure, not a price list; renting the GPU still goes through the cost gate in §6). Which model was used
-  is our inference, not declared: `anatomical-realism.md` §1.
+  creator's figure, not a price list; renting the GPU still goes through the cost gate in §6). Which
+  model was used is our inference, not declared: `anatomical-realism.md` §1.
 - Make the end frame as an **edit of the start frame** (same image, changed pose/state) rather than a
   second independent generation: the subject's identity and anatomy then match at both anchors, and
   the model only has to invent the motion.

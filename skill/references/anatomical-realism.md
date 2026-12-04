@@ -13,15 +13,16 @@ inspected, **[inferred]** our reading, **[proposed]** our recipe, not yet run en
 
 | Video | What the author declared | What we infer |
 |---|---|---|
-| Knee (@0x_kern) | **[declared]** Two AI images of a cross-section: a start frame, and an end frame made as an *edit* of the first so the anatomy stays identical. An open first-to-last-frame video model run on a rented cloud GPU (author cited roughly US$1.50 for the run). Claude Code then tracked the bone frame by frame (angle 108° to 134°), segmented pixels into bone / cartilage / muscle / tendon / fat, and cut a chaptered film with typed labels and a cursor. | **[inferred]** "Probably Wan FLF2V" is our guess at the model; the author did not name it. |
-| Lungs (@ovrento) | **[declared]** "The model is meshy, the breathing and the sound are code." Each rib rotates about its spinal head (pump-handle motion for upper ribs, bucket-handle for lower); air in the airway is coloured by a shader (cyan in, amber out, 150 mL dead space). | **[inferred]** A Meshy-generated mesh split into parts, animated in a real-time engine. |
+| Knee (@0x_kern) | **[declared, unverified: post URL not recorded]** Two AI images of a cross-section: a start frame, and an end frame made as an *edit* of the first so the anatomy stays identical. An open first-to-last-frame video model run on a rented cloud GPU (author cited roughly US$1.50 for the run). Claude Code then tracked the bone frame by frame (angle 108° to 134°), segmented pixels into bone / cartilage / muscle / tendon / fat, and cut a chaptered film with typed labels and a cursor. | **[inferred]** "Probably Wan FLF2V" is our guess at the model; the author did not name it. |
+| Lungs (@ovrento) | **[declared, unverified: post URL not recorded]** "The model is meshy, the breathing and the sound are code." Each rib rotates about its spinal head (pump-handle motion for upper ribs, bucket-handle for lower); air in the airway is coloured by a shader (cyan in, amber out, 150 mL dead space). | **[inferred]** A Meshy-generated mesh split into parts, animated in a real-time engine. |
 | Heart (@averix_official), eye (@0x_Anni) | Nothing declared about the pipeline. | **[evidence]** The same "X//LIVE" HUD template, branded @0x_Anni, appears across accounts. **[inferred]** The frames look like AI image/video or AI-generated 3D. |
 | (@thegreatest_sv) | Not examined in detail. | — |
 
 **Common pattern [inferred]:** the realism comes from generative tools (image, video, or 3D
 generation); Claude writes the physics, the analysis and the HUD. In the two declared cases (knee,
-lungs) "Claude made it alone" is the marketing line, not the pipeline; for the others we don't know. Never state a video's exact pipeline without a declaration or
-evidence; write "inferred" next to the guess.
+lungs) "Claude made it alone" is the marketing line, not the pipeline; for the others we don't know.
+Never state a video's exact pipeline without a declaration or evidence; write "inferred" next to the
+guess.
 
 Local frames we studied (third-party, not redistributed): `evidence/third-party-frames/` is
 gitignored and exists only on the author's machine.
@@ -73,7 +74,8 @@ lens, shallow depth of field.
 ### 2.6 Render and post
 Offline for video: Cycles from a script (`blender-headless.md`), the default for tissue because of
 SSS; or three-gpu-pathtracer plus frame capture (`threejs-teardown.md`), whose README (2026-12)
-does not list SSS, so check before using it on organic subjects. Post: AgX or ACES, light bloom, vignette, grain.
+does not list SSS, so check before using it on organic subjects. Post: AgX or ACES, light bloom,
+vignette, grain.
 
 ### 2.7 Motion: code on one clock
 - Rigid parts rotate about anatomical pivots (ribs about their spinal heads, femur/tibia about the

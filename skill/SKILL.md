@@ -48,7 +48,8 @@ Any hybrid step that calls a paid service needs the cost gate below.
 
 ## 4. Cost gate (hard rules)
 - **Never call a paid generation endpoint** (Veo/Omni, Kling, Runway, Luma, Hailuo, Seedance, image-to-video, anything billed
-  per second or credit) **or rent cloud GPU/compute billed by time** **without the user's explicit approval of the expected cost.** Listing models is free; generating is not.
+  per second or credit) **or rent cloud GPU/compute billed by time without the user's explicit approval
+  of the expected cost.** Listing models is free; generating is not.
 - To see what an API key unlocks: `curl -s "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200" -H "x-goog-api-key: $GEMINI_API_KEY"`
   and filter for `omni|veo|imagen|image|video|lyria` (a narrower filter once missed `gemini-omni-*`).
 - Blender: **one process at a time**, always. Two at once hang both.
