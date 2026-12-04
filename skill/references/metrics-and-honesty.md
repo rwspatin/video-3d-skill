@@ -7,6 +7,28 @@ This file is about the *discipline*, not about any one project's specific figure
 Only the final round's own docs and the cross-track comparison doc are copied into `evidence/` here;
 earlier rounds are cited as private project documents, with a description instead of a path.
 
+## Four layers: never mix what was said, seen, guessed and proposed
+
+When studying someone else's work, and when writing up our own, keep four layers apart and label
+them:
+1. **[declared]** what the author said about how it was made;
+2. **[evidence]** what the frames, files or code actually show;
+3. **[inferred]** our reading of 1 and 2;
+4. **[proposed]** the recipe we suggest, until we have run it.
+
+Never state a video's exact pipeline without a declaration or evidence. Star counts, costs, token
+counts and model rankings change monthly: quote them with a date and a source, never as durable
+facts. Worked example: `anatomical-realism.md` §1.
+
+## Direction, decision log, review order
+
+- Before building, write the creative direction (one paragraph), the light and material rules,
+  and keep a decision log (date, decision, why) next to the METRICS file.
+- Review in this order: errors (broken, wrong, missing) → legibility (can the subject and text be
+  read) → timing → only then detail. Polishing detail on a shot that will be re-timed is waste.
+- Every fix is written as: where (shot, frame range or file), the problem, the change, and what
+  must be preserved.
+
 ## Every build logs wall-clock start/end with `date`
 
 Every `METRICS.md` in this project opens with a "Wall clock" table built from literal `date` output,

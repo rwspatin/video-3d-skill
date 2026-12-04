@@ -156,6 +156,10 @@ GPU, or before the cheap scene-cost fixes land, will overestimate badly — re-t
   A larger
   re-pose ("lying", 1.8×2.55 m mantle) cost ~75 s per sim (source: `evidence/blender-v7-METRICS.md:89`).
 
+For anatomical subjects (Cycles SSS, tissue materials, studio light, 85–100 mm lens) see
+`anatomical-realism.md` §2.4–2.6. For look-dev through an MCP connection to a live Blender,
+alongside these headless scripts, see `scene-building.md` §1.
+
 ## Recipes that failed, and why
 
 - **Prostrate human figure reading as "cloth" instead of a man.** The body under the mantle is a proxy

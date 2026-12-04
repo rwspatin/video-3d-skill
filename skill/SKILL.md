@@ -26,7 +26,9 @@ video model (see `references/ai-video.md`, §0 and §6).
 | Explain a mechanism, exact, labeled, interactive | **Three.js (teardown skill)** | one model drives film, live page and every number; cheap to iterate | `references/threejs-teardown.md` |
 | Cinematic shot that must match a spec | **Blender (Cycles)** | physically based light, exact geometry; costs hours of render | `references/blender-headless.md` |
 | Atmospheric plates (sky, fire, smoke), plausible motion, fast first draft | **AI video** (only with approved cost) | strongest on continuous, texture-rich, non-exact motion | `references/ai-video.md` §2–4 |
-| Organic/human pose that must be anatomically right | **Blender, with a posed body under the cloth** | a draped-cloth proxy read as "a sheet" in our project | `blender-headless.md` (prostrate figure) |
+| Full human figure whose pose must read correctly | **Blender, with a posed body under the cloth** | a draped-cloth proxy read as "a sheet" in our project | `blender-headless.md` (prostrate figure) |
+| Internal anatomy explainer (organ, joint) | AI image+video+code analysis (most real) / 3D model+code physics (control) / hybrid | atlas look = separate parts, projected textures, SSS; motion + HUD in code | `references/anatomical-realism.md` |
+| 2.5D characters, real place, Blender via MCP, sound | per recipe | not covered by the tracks above | `references/scene-building.md` |
 | Fast social post, deadline | reuse an existing Three.js scene; else AI image-to-video off a still | marginal cost after a build is near zero | `ai-video.md` §4 |
 | No budget | **Three.js + Blender** (local, free) | every hosted AI video API bills per second/credit; local open weights (Wan) need a strong GPU | `ai-video.md` §1, §4 |
 
@@ -46,7 +48,8 @@ Any hybrid step that calls a paid service needs the cost gate below.
 
 ## 4. Cost gate (hard rules)
 - **Never call a paid generation endpoint** (Veo/Omni, Kling, Runway, Luma, Hailuo, Seedance, image-to-video, anything billed
-  per second or credit) **without the user's explicit approval of the expected cost.** Listing models is free; generating is not.
+  per second or credit) **or rent cloud GPU/compute billed by time without the user's explicit approval
+  of the expected cost.** Listing models is free; generating is not.
 - To see what an API key unlocks: `curl -s "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200" -H "x-goog-api-key: $GEMINI_API_KEY"`
   and filter for `omni|veo|imagen|image|video|lyria` (a narrower filter once missed `gemini-omni-*`).
 - Blender: **one process at a time**, always. Two at once hang both.
@@ -63,7 +66,8 @@ Any hybrid step that calls a paid service needs the cost gate below.
   subjects (mask test); hook/end-card variants rebuilt text-only; two-pass `loudnorm` to -14 LUFS. `references/assembly.md`
   and `templates/assemble_overlay_example.sh`.
 - Verify by looking: Read first/middle/last frame of every shot, 100% crops, consecutive frames for flicker, frames at every cut.
-- Log with `references/metrics-and-honesty.md`: wall-clock times, iterations, seconds/frame by shot, rejected attempts, an honest
+- One frame clock for picture, HUD, camera and sound; beats in frames; partial re-renders (`assembly.md`).
+- Log with `references/metrics-and-honesty.md` (declared / evidence / inferred / proposed): wall-clock times, iterations, seconds/frame by shot, rejected attempts, an honest
   "what looks wrong" list. Numbers shown anywhere are sourced to a file; use "not logged" instead of guessing; comparisons are
   not controlled experiments unless they are.
 

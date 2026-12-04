@@ -80,6 +80,15 @@ atmosphere, texture, and "plausible generic motion" shots where exactness doesn'
 | **(d) 3D as camera/layout/previs for AI video** | No dedicated documented workflow found distinct from (a)/(b) — i.e., using a 3D scene purely as a camera/blocking reference (not a literal first frame) for an AI shot. | — | — | — | **Data gap.** The closest documented analogue is VACE's depth/pose control (c) above, repurposed with depth/pose rendered out of Blender instead of extracted from real footage — plausible by extension of (b)'s mechanics, but **not found as a described workflow; mark this specific combination INFERRED (I), unverified.** |
 | **(e) AI upscaling/interpolation to cut Blender render time** | Render fewer frames at lower resolution, then interpolate + upscale. One documented case (3ds Max, not Blender, via Topaz): full-HD-vs-4K render is ~4× faster, and the presenter estimates ~6% of full-res cost combining 4× interpolation + 2× upscale; interpolating every 2nd frame "looked fine," every 4th/8th was less reliable; scenes with slow camera moves held up even at every 16th frame [19] (R). | **Fast rotation is explicitly a failure mode**: RIFE (flow-based) is documented to struggle with large motion and disocclusion — both present in fast rotation — producing artifacts in revealed/occluded regions [20] (R, arXiv-sourced claim via secondary source). Busy, fast-moving regions need to be rendered in full, not interpolated [19] (R). Forum anecdotes report quality regressions between RIFE point versions (4.15/4.16 vs 4.17), i.e. this is a moving target, not a fixed guarantee [20] (R, forum anecdote, weak). | Potentially the biggest time win of any hybrid here (up to ~16×), but untested on Blender/Cycles specifically and untested on the user's own crystal/fire/wheel-rotation content. | Topaz Video AI (upscale+interpolation), RIFE / FILM (open interpolation models) | Render the project's own wheel-rotation shot at every 4th frame and 1080p instead of every frame at full res, then RIFE-interpolate and Topaz-upscale — **but test the wheel's fast rotation specifically first**, since that is the documented weak case. |
 
+**Addendum 2026-12-04, first/last frame (a):**
+- Open first-to-last-frame models can run on a rented cloud GPU instead of a hosted per-second API.
+  One anatomy video's author declared exactly that, citing roughly US$1.50 for the run (a single
+  creator's figure, not a price list; renting the GPU still goes through the cost gate in §6). Which
+  model was used is our inference, not declared: `anatomical-realism.md` §1.
+- Make the end frame as an **edit of the start frame** (same image, changed pose/state) rather than a
+  second independent generation: the subject's identity and anatomy then match at both anchors, and
+  the model only has to invent the motion.
+
 ## 4. Decision guide
 
 Three.js measured on the project (see `evidence/threejs-partA-METRICS.md`): 36 min build + 82s capture for a 16s clip, exact/
@@ -157,8 +166,9 @@ on 'veo|imagen|image|video' alone MISSES them: always filter on 'omni' too). Whe
 usable without billing is untested.
 
 **Hard rule for this skill: never call a paid generation endpoint (Veo/Omni, Kling, Runway,
-Luma, Hailuo, Seedance, or any other billed-per-second/credit API) without the user's
-explicit, specific approval of the expected cost first.** This is a process rule for the
+Luma, Hailuo, Seedance, or any other billed-per-second/credit API), and never rent cloud
+GPU/compute billed by time to run an open model, without the user's explicit, specific approval of
+the expected cost first.** This is a process rule for the
 skill, not a researched fact.
 
 ## References

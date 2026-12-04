@@ -97,6 +97,9 @@ re-rendered — see `metrics-and-honesty.md` and `assembly.md` for how reuse acr
 - Live-page frame rate (24-35 fps) was measured **only on the M4, with Blender rendering concurrently**
   — unknown on an integrated-GPU laptop or a phone (source: `evidence/threejs-partA-METRICS.md:56-58,96`).
 
+For organic subjects (tissue, organs) the same SSS gap applies: material starting points, studio
+light and the real-time workarounds are in `anatomical-realism.md` §2.4–2.6.
+
 ## Measured numbers (every one sourced)
 
 | Metric | Value | Source |
